@@ -1,39 +1,38 @@
-# The World Today: 4 December 2026
+# The World Today - 4 December 2026
 
-A pure Python (standard library only) program that draws a broadsheet-style
-poster summing up the world news of Friday, 4 December 2026, and writes it
-as a 1024x1024 PNG.
-
-## Quickstart
-
-```sh
-mkdir -p out
-MAKEFUN_OUTPUT_DIR=out python3 main.py
-```
-
-That writes `out/entry.png`. With no environment variable set, the program
-writes to `/output/entry.png` instead. It needs no network and no installed
-packages, and every run produces exactly the same bytes.
+A one-page broadsheet poster summing up the world news of Friday,
+4 December 2026 in a single 1024x1024 image.
 
 ## What it shows
 
-- Lead story: a Houthi strike on a Saudi base kills Syria's navy commander
-  and three Syrian officers.
-- Five staff are killed in a fire at Russia's Sarov nuclear centre;
-  radiation levels are said to be normal.
-- The Kremlin promotes a transcript of a Burnham-Macron call; London and
-  Paris denounce it as fake.
-- Bitcoin slides to a two-year low amid AI encryption fears, as major tech
-  firms urge encryption upgrades.
-- An international force outlines a possible deployment to Gaza.
-- Trump signs a bipartisan permitting overhaul promoting Keystone XL.
-- Ticker: oil down about $2 a barrel on oversupply.
+- Masthead: THE WORLD TODAY, dated Friday, 4 December 2026.
+- Lead story: a Houthi ballistic missile struck the King Fahd Air Base
+  area near Taif, Saudi Arabia - the first known successful Houthi
+  strike on a Saudi military installation (Reuters).
+- Nepal: a 5.2 magnitude earthquake hit Bajhang district in far-west
+  Nepal; no deaths reported, only minor injuries.
+- Ukraine: a recorded call attributed to Kremlin aide Yuri Ushakov
+  discussed Witkoff and Kushner, while Ukrainian strikes hit a Russian
+  airfield and an oil refinery.
+- Gaza: Israeli airstrikes killed five people, including a woman, at a
+  food distribution centre in Khan Younis despite the ceasefire.
+- Markets: bitcoin slid to a two-year low as oil and crypto sold off.
+- Washington strip: the House passed the Keystone XL permit bill, with
+  President Trump expected to sign.
+- A bottom ticker repeats two of the day's stories in short form.
 
-Stories as reported on 4 December 2026 by Reuters, the BBC and Just
-Security's Early Edition.
+## How it is made
 
-## How it works
+`main.py` uses only the Python 3.13 standard library (`os`, `struct`,
+`zlib`). It builds the page pixel by pixel in its own framebuffer,
+draws text with a hand-drawn 5x7 bitmap font defined in the file, and
+encodes the result with a small zlib-based PNG writer. There is no
+network access, no clock and no randomness, so two runs always produce
+byte-identical output, and the file is written with mode 0644.
 
-`main.py` renders into its own framebuffer with a small 5x7 bitmap font and
-encodes the PNG itself (zlib-compressed scanlines, CRC-checked chunks).
-No image libraries are used.
+## Run it
+
+    MAKEFUN_OUTPUT_DIR=out python3 main.py
+
+writes `out/entry.png` (defaults to `/output/entry.png` when the
+environment variable is not set).
