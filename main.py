@@ -164,7 +164,7 @@ def build_poster():
     # Lead story
     draw_bold_text(MARGIN, 242, "SAUDI ARABIA - TOP STORY", 3, RED)
     draw_bold_text(MARGIN, 282, "HOUTHI STRIKE HITS", 7, INK)
-    draw_bold_text(MARGIN, 345, "A SAUDI BASE", 7, INK)
+    draw_bold_text(MARGIN, 345, "SAUDI BASE", 7, INK)
     draw_text(MARGIN, 414, "SYRIA'S NAVY COMMANDER AND THREE SYRIAN", 3, INK)
     draw_text(MARGIN, 443, "OFFICERS KILLED IN THE ATTACK.", 3, INK)
     fill_rect(MARGIN, 486, RIGHT - MARGIN, 3, INK)
